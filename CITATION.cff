@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "STMT yazılımını kullanırsanız lütfen aşağıdaki yayına atıf yapın. / If you use STMT, please cite the work below."
+title: "STMT: Soğutma Tesisatı Modelleme ve Tasarım / Cooling Installation Modeling and Design"
+type: software
+license: MIT
+repository-code: "https://github.com/sismans/STMT"
+authors:
+  - family-names: "Şişman"
+    given-names: "Süleyman"
+  - family-names: "Parmaksızoğlu"
+    given-names: "İsmail Cem"
+preferred-citation:
+  type: article
+  title: "A Compressor Model to Determine Cooling Cycle Efficiencies and Performances Without or With Internal Heat Exchanger for Specific Refrigerant"
+  authors:
+    - family-names: "Şişman"
+      given-names: "Süleyman"
+    - family-names: "İpekoğlu"
+      given-names: "M."
+    - family-names: "Parmaksızoğlu"
+      given-names: "İ. C."
+  journal: "Journal of Chinese Society of Mechanical Engineers"
+  volume: 44
+  issue: 4
+  year: 2023
+references:
+  - type: thesis
+    title: "Metal köpük iç ısı değiştiricili R404A soğutma çevriminin ısıl modellenmesi ve deneysel olarak incelenmesi"
+    authors:
+      - family-names: "Şişman"
+        given-names: "Süleyman"
+    url: "http://hdl.handle.net/11527/26983"
+  - type: article
+    title: "Cooling Performance Prediction of a Metal Foam Internal Heat Exchanger: An Artificial Neural Network Approach"
+    authors:
+      - family-names: "Şişman"
+        given-names: "Süleyman"
+      - family-names: "İpekoğlu"
+        given-names: "M."
+      - family-names: "Parmaksızoğlu"
+        given-names: "İ. C."
+    journal: "Heat Transfer Research"
+    volume: 54
+    year: 2023
+    doi: "10.1615/HeatTransRes.2023045436"
+  - type: article
+    title: "Developing ANN-Based Metal Foam Pressure Drop Correlations to Optimize IHX Length in Low-GWP Cooling Systems"
+    authors:
+      - family-names: "Şişman"
+        given-names: "Süleyman"
+      - family-names: "İpekoğlu"
+        given-names: "M."
+      - family-names: "Parmaksızoğlu"
+        given-names: "İ. C."
+    journal: "Journal of Thermal Analysis and Calorimetry"
+    year: 2026
+    doi: "10.1007/s10973-026-16294-6"
