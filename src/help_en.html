@@ -1,0 +1,660 @@
+﻿<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 15">
+<meta name=Originator content="Microsoft Word 15">
+<link rel=File-List href="help_tr_dosyalar/filelist.xml">
+<link rel=Edit-Time-Data href="help_tr_dosyalar/editdata.mso">
+<link rel=themeData href="help_tr_dosyalar/themedata.thmx">
+<link rel=colorSchemeMapping href="help_tr_dosyalar/colorschememapping.xml">
+<style>
+</style>
+</head>
+
+<body lang=EN-US link="#467886" vlink="#96607D" style='tab-interval:35.4pt;
+word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='mso-no-proof:yes'><![if !vml]><img width=398 height=273
+src="help_tr_dosyalar/image002.png" v:shapes="Resim_x0020_1"><![endif]></span></p>
+
+<p class=MsoNormal align=right style='text-align:right'><span style='font-family:
+Carbonium'>Süleyman ŞİŞMAN, Ph.D.<o:p></o:p></span></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b><span
+style='font-size:16.0pt;line-height:115%;font-family:Carbonium'><o:p>&nbsp;</o:p></span></b></p>
+
+<p class=MsoNormal align=center style='text-align:center'><b><span
+style='font-size:16.0pt;line-height:115%;font-family:Carbonium'>REFRIGERATION SYSTEM THERMAL MODELING<o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>With the STMT software, you can perform refrigeration cycle calculations and generate diagrams. It was developed within the scope of the doctoral dissertation written by Süleyman ŞİŞMAN under the supervision of Prof. Dr. İsmail Cem PARMAKSIZOĞLU [1]. For thermodynamic table values, the software uses the CoolProp thermodynamic library [2]. In the input parameters section, refrigerant selection can be made first. Among the refrigerants that can be used within the CoolProp library, there are popular commercial refrigerants such as R134a, R410A, R32, R22, R1234yf, R404A, as well as natural fluids such as Ammonia, Carbon Dioxide, and Propane. The thermodynamic properties of these fluids are calculated based on Helmholtz energy formulations, operating with high accuracy in all thermodynamic regions where the system is in the form of subcooled liquid, superheated vapor, or supercritical fluid. The range in which refrigerants can transition from the liquid phase to the gas phase is determined by the saturation curve between the triple point of the substance (the point where solid, liquid, and gas coexist in equilibrium) and the critical point (the maximum point where the density difference between the liquid and gas phases drops to zero and the phase separation disappears); therefore, while phase changes such as evaporation and condensation occur under any condition below the critical temperature and critical pressure values of a specific fluid, when this critical limit is exceeded, the substance directly transitions to the supercritical phase, phase separation completely disappears, and CoolProp, running under the STMT software, models all these boundaries continuously with an equation of state (EOS) and presents them in detail. Internal heat exchanger calculations can also be performed with the STMT software. The use of an internal heat exchanger in the refrigeration system involves transferring heat from the high-pressure hot liquid at the condenser outlet, by subcooling it in the internal heat exchanger, to the low-pressure gas at the evaporator outlet. In this way, while a subcooling effect is provided at the condenser outlet to increase the cooling capacity, the rejected heat increases the temperature of the low-pressure gas at the evaporator outlet on the cold side through superheating. Superheating increases the workload of the compressor, but besides this, it extends the compressor life by preventing liquid from entering the compressor [3].<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>When selecting a refrigerant, attention should be paid to ASHRAE Safety Class information, Ozone Depletion Potential (ODP), Global Warming Potential (GWP), and economic parameters.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>The meanings of the ASHRAE safety and flammability classes in the table are as follows [4]:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A1: Low toxicity, non-flammable (Safe class)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A2L: Low toxicity, low flammability (New generation eco-friendly HFOs and fluids like R32)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Table: Refrigerant properties [5].<o:p></o:p></span></p>
+
+<table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 width=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm;mso-border-insideh:.5pt solid windowtext;
+ mso-border-insidev:.5pt solid windowtext'>
+ <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Refrigerant<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-left:none;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Type / Chemical Name<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-left:none;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Critical Temp. (°C)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-left:none;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Critical Press. (MPa)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-left:none;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>GWP (100 Years)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-left:none;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>ODP<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-left:none;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 0cm 1.5pt 0cm;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>ASHRAE Flammability / Safety Class<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:1;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R134a<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HFC<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>101.1<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>04.06<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>1430<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A1<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:2;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R404A<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HFC Blend<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>72.1<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3.73<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3922<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A1<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:3;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R410A<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HFC Blend<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>71.3<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>4.90<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>2088<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A1<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:4;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R32<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HFC<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>78.1<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>5.78<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>675<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A2L<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:5;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R22<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HCFC<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>96.2<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>4.99<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>1810<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>55<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A1<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:6;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R1234yf<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HFO<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>94.7<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3.38<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>&lt; 1<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A2L<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:7;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R1234ze(E)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>HFO<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>109.4<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3.53<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>&lt; 1<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A2L<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:8;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R744
+  (CO&#8322;)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Carbon Dioxide<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>31.0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>7.38<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>1<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A1<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:9;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R717
+  (Ammonia)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Ammonia<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>132.3<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>11.33<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>B2L<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:10;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R290
+  (Propane)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Hydrocarbon<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>96.7<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>4.25<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A3<o:p></o:p></span></p>
+  </td>
+ </tr>
+ <tr style='mso-yfti-irow:11;mso-yfti-lastrow:yes;height:15.75pt'>
+  <td valign=bottom style='border:solid windowtext 1.0pt;border-top:none;
+  mso-border-top-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>R600a
+  (Isobutane)<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Hydrocarbon<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>134.7<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3.64<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>3<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>0<o:p></o:p></span></p>
+  </td>
+  <td valign=bottom style='border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;mso-border-top-alt:solid windowtext .5pt;
+  mso-border-left-alt:solid windowtext .5pt;mso-border-alt:solid windowtext .5pt;
+  padding:1.5pt 2.25pt 1.5pt 2.25pt;height:15.75pt'>
+  <p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>A3<o:p></o:p></span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>For data entry, the refrigerant name, evaporator capacity, evaporator and condenser temperatures, the degree of superheating within the evaporator itself, the degree of subcooling within the condenser itself, the degree of subcooling of the internal heat exchanger (IHX) if present, internal heat exchanger diameters and heat transfer coefficient, and the isentropic efficiency value of the compressor are entered. Compressor model selection is made. As presented, a choice can be made between ideal and real models. Compressor number 7 is the compressor model developed within the scope of the thesis where STMT was developed, and this model, taking into account the effects of lubrication and friction, provides results close to the product-based polynomial expression in the EN12900 standard [6]. If an internal heat exchanger is used, the percentage of heat transfer from the hot side to the cold side is given as hl.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>Compressor models,<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpFirst style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>Polytropic work equation<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>1st Law for adiabatic compressor<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>Nelson-James model (2016) [7]<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>C. K. Lee model (2013) [8]<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>Ramaraj model (2014) [9]<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>Elgendy model (2011) [10]<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpLast style='text-align:justify;text-indent:-18.0pt;
+mso-list:l1 level1 lfo2'><![if !supportLists]><span style='font-family:Symbol;
+mso-fareast-font-family:Symbol;mso-bidi-font-family:Symbol'><span
+style='mso-list:Ignore'>·<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:Carbonium'>Sisman model (2023) [6]<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>After the input parameters, when the "Analyze and Draw" button is pressed, the results and diagrams (T-s and P-h) appear. When the "Get Report" button is pressed, the results and diagrams are reported and ready to be saved.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>References<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[1]<span
+style='mso-tab-count:1'>        </span>Şişman, S. (2025). <i>Thermal modeling and experimental investigation of an R404A refrigeration cycle with metal foam heat exchanger</i> [Doctoral dissertation, Istanbul Technical University]. Council of Higher Education Thesis Center. (Thesis No. 930379), <a href="http://hdl.handle.net/11527/26983"
+target="_blank">http://hdl.handle.net/11527/26983</a>.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[2]<span
+style='mso-tab-count:1'>        </span>Bell, I. H., Wronski, J., Quoilin, S., Lemort, V. (2014). Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp.&nbsp;<i>Industrial &amp; engineering chemistry research</i>,&nbsp;<i>53</i>(6), 2498-2508.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[3]<span
+style='mso-tab-count:1'>        </span>Sisman, S., Ipekoglu, M., Parmaksizoglu, I. C. (2023). Cooling performance prediction of a metal foam internal heat exchanger: An artificial neural network approach.&nbsp;<i>Heat Transfer Research</i>,&nbsp;<i>54</i>(15),</span><span
+style='font-family:Roboto;color:#525258'> </span><span style='font-family:Carbonium'>10.1615/HeatTransRes.2023045436.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[4]<span
+style='mso-tab-count:1'>        </span>2018 ASHRAE Handbook -- Refrigeration (I-P), ISBN: 1939200970<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[5]<span
+style='mso-tab-count:1'>        </span>Parmaksızoğlu, İ. C., Onbasioglu, H., (2017). Refrigeration Systems. Istanbul: MMO / 295 / 7.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[6]<span
+style='mso-tab-count:1'>        </span>Sisman, S., Ipekoglu, M and Parmaksizoglu I. C.,(2023).“A Compressor Model to Determine Cooling Cycle Efficiencies and Performances Without or With Internal Heat Exchanger for Specific Refrigerant.,” J. Chinese Soc. Mech. Eng., vol. 44, no. 4, pp. 389–397, <a
+href="https://journal.csme.org.tw/vol_file.aspx?lang=en&amp;fid=20230829142429">https://journal.csme.org.tw/vol_file.aspx?lang=en&amp;fid=20230829142429</a>.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[7]<span
+style='mso-tab-count:1'>        </span>James, N. A., Braun, J. E., Groll, E. A., and Horton, W. T., (2016). “Semi-empirical modeling and analysis of oil flooded R410A scroll compressors with liquid injection for use in vapor compression systems,” Int. J. Refrig., vol. 66, no. 2016, pp. 50–63.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[8]<span
+style='mso-tab-count:1'>        </span>Lee, C. K. and Lam, H. N., (2013). “A comparison of different generalised modelling approaches for a scroll refrigerant compressor,” Int. J. Refrig., vol. 36, no. 4, pp. 1369–1375.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[9]<span
+style='mso-tab-count:1'>        </span>Ramaraj S., Yang, B., Braun, J. E., Groll, E. A., and Horton, W. T., (2014). Experimental analysis of oil flooded R410A scroll compressor,” Int. J. Refrig., vol. 46, pp. 185–195.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify'><span style='font-family:Carbonium'>[10]<span
+style='mso-tab-count:1'>      </span>Elgendy, E., Schmidt, J., Khalil, A., and Fatouh, M., (2011). “Modelling and validation of a gas engine heat pump working with R410A for cooling applications,” Appl. Energy, vol. 88, no. 12, pp. 4980–4988.<o:p></o:p></span></p>
+
+</div>
+
+</body>
+
+</html>
