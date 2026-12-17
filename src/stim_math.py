@@ -55,7 +55,7 @@ def run_simulation(inputs):
             k = cp_v / cv_v
 
             if xx_model == 1:  # Polytropic
-                v_in = 1.0 / CP.PropsSI('D', 'P', P_in_kPa * 1000.0, 'Q', 1, fluid)
+                v_in = 1.0 / safe_D(P_in_kPa * 1000.0, T_in_K, fluid)   # actual (superheated) suction state, as in the single-stage cycle
                 w = -((k/(k-1)) * P_in_kPa * v_in * (1 - (P_out_kPa / P_in_kPa)**((k-1)/k))) / eta
                 return h_in + abs(w)
             elif xx_model == 2:  # First Law Adiabatic
@@ -68,16 +68,18 @@ def run_simulation(inputs):
                 v1 = 1.0 / safe_D(P_in_kPa * 1000.0, T_is_C + 273.15, fluid)
                 v2 = 1.0 / safe_D(P_out_kPa * 1000.0, T_is_C + 273.15, fluid)
                 Pint = math.sqrt(P_in_kPa * P_out_kPa)
-                wv = math.sqrt(v1 * v2) * (P_in_kPa - Pint)
+                wv = math.sqrt(v1 * v2) * (P_out_kPa - Pint)   # discharge side, as in the single-stage cycle
                 w = wf / mdot_ref / 1000.0 + wv + ws
                 return h_in + abs(w)
             elif xx_model == 4:  # CK Lee 2013
-                v_in = 1.0 / CP.PropsSI('D', 'P', P_in_kPa * 1000.0, 'Q', 1, fluid)
+                v_in = 1.0 / safe_D(P_in_kPa * 1000.0, T_in_K, fluid)
                 w_raw = ((k/(k-1)) * P_in_kPa * v_in * (1 - (P_out_kPa/P_in_kPa)**((k-1)/k))) / eta
                 hk = h_in + abs(w_raw)
-                T_yog_K_loc = T_H_K
+                # same convention as the single-stage cycle: condensing temperature of this stage,
+                # entropy of the compressed state at the discharge pressure
+                T_yog_K_loc = CP.PropsSI('T', 'P', P_out_kPa * 1000.0, 'Q', 1, fluid)
                 Tak_K_loc = T_in_K
-                Sk = CP.PropsSI('S', 'P', P_in_kPa * 1000.0, 'T', CP.PropsSI('T', 'P', P_out_kPa * 1000.0, 'H', hk * 1000.0, fluid), fluid) / 1000.0
+                Sk = CP.PropsSI('S', 'P', P_out_kPa * 1000.0, 'H', hk * 1000.0, fluid) / 1000.0
                 try:
                     w = ((hk - h_in) * 1000.0 - (Sk - s_in) * 1000.0 * (T_yog_K_loc - Tak_K_loc) / math.log(T_yog_K_loc / Tak_K_loc)) / 1000.0
                 except:
@@ -97,9 +99,9 @@ def run_simulation(inputs):
                 T_is_C = CP.PropsSI('T', 'P', P_out_kPa * 1000.0, 'H', h_is * 1000.0, fluid) - 273.15
                 T_in_C = T_in_K - 273.15
                 a=-1.207E-4; b=3.277E-4; c=-9.715E-5; d=5.256E-4; e=-1.416
-                Y = math.exp(a*1450 + b*P_out_kPa + c*P_in_kPa + d*T_in_C + e)
-                ver = Y * (P_in_kPa / P_out_kPa) + 0.02
-                w = (h_is - h_in)/ver + (1.0/safe_D(P_in_kPa * 1000.0, T_is_C + 273.15, fluid)) * (math.sqrt(P_in_kPa*P_out_kPa)-P_out_kPa)
+                Y = math.exp(a*1450 + b*P_in_kPa + c*P_out_kPa + d*T_in_C + e)   # same convention as the single-stage cycle
+                ver = Y * (P_out_kPa / P_in_kPa) + 0.02
+                w = (h_is - h_in)/ver + (1.0/safe_D(P_out_kPa * 1000.0, T_is_C + 273.15, fluid)) * (math.sqrt(P_in_kPa*P_out_kPa)-P_in_kPa)
                 return h_in + abs(w)
             else:  # xx_model == 7 - Sisman 2023
                 rhooil = 981.0
@@ -115,7 +117,7 @@ def run_simulation(inputs):
                 v_int = math.sqrt(v1 * v2)
                 waci = 50.0; tork = 0.65
                 wf = 2.0 * math.pi * tork * waci
-                w = (v_int*(P_in_kPa-Pint)/2.0 + (n/((n-1)*rho1m))*(42.0-8.0*0.1+23.0*0.1*0.1)*(14.0*P_in_kPa+1676)*((P_out_kPa/P_in_kPa)**((n-1)/n)-1)/1000.0 + eta*math.pi*tork*waci/mdot_ref/1000.0 + 0.5*(h_is-h_in)) / eta
+                w = (v_int*(P_out_kPa-Pint)/2.0 + (n/((n-1)*rho1m))*(42.0-8.0*0.1+23.0*0.1*0.1)*(14.0*P_in_kPa+1676)*((P_out_kPa/P_in_kPa)**((n-1)/n)-1)/1000.0 + eta*math.pi*tork*waci/mdot_ref/1000.0 + 0.5*(h_is-h_in)) / eta
                 return h_in + abs(w)
 
         xx_B = int(inputs.get('comp_model_B', 2))
@@ -134,10 +136,12 @@ def run_simulation(inputs):
         def stage(fl, T_ev_K, T_co_K, dT_ak, dT_as, dT_ihx):
             """Evaporator outlet (1'), IHX vapour outlet (1''), condenser outlet (3'), IHX liquid outlet (3'')."""
             Pe = CP.PropsSI('P', 'T', T_ev_K, 'Q', 1, fl) / 1000.0
-            Pc = CP.PropsSI('P', 'T', T_co_K, 'Q', 0, fl) / 1000.0
+            # dew-point condensing pressure, subcooling counted from the bubble point
+            # (same convention as the single-stage cycle; identical for pure fluids)
+            Pc = CP.PropsSI('P', 'T', T_co_K, 'Q', 1, fl) / 1000.0
             T1a = T_ev_K + dT_ak
             h1a, s1a = hs_PT(Pe, T1a, fl)
-            T3a = T_co_K - dT_as
+            T3a = CP.PropsSI('T', 'P', Pc * 1000.0, 'Q', 0, fl) - dT_as
             if dT_as <= 1e-5:
                 h3a = CP.PropsSI('H', 'P', Pc * 1000.0, 'Q', 0, fl) / 1000.0
                 s3a = CP.PropsSI('S', 'P', Pc * 1000.0, 'Q', 0, fl) / 1000.0
