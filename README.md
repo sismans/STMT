@@ -19,6 +19,10 @@ En güncel sürüm: **[Releases sayfası](https://github.com/sismans/STMT/releas
 
 Her iki dosya da taşınabilirdir: Python, CoolProp ve diğer bütün kütüphaneler dosyanın içindedir, ayrıca bir şey yüklemeniz gerekmez.
 
+### Sürüm 1.2'deki düzeltmeler
+- Kaskad çevrimde kompresör işi, politropik, Nelson-James, Lee, Elgendy ve Şişman modellerinde tek kademeli çevrimle aynı tanımlarla hesaplanır. Önceki sürümde bu modellerin kaskad hesabında emme ve basma basınçları bazı terimlerde yer değiştirmişti; adyabatik model (sabit izentropik verim) etkilenmemişti.
+- Kaskad çevrimde zeotropik karışımlar (R404A, R407C vb.) için yoğuşma basıncı tek kademeli çevrimde olduğu gibi çiğ noktasından alınır, aşırı soğutma kabarcık noktasından ölçülür.
+
 ### Sürüm 1.1'deki yenilikler
 - Kaskad çevrimde yüksek (A) ve alçak (B) devre için isteğe bağlı iç ısı değiştirici (IHX). IHX, sıvı tarafındaki sıcaklık düşüşüyle (dT_IHX) tanımlanır; 0 girilirse IHX kullanılmaz.
 - IHX'li kaskad çevrimde P-h ve T-s diyagramlarında 1'', 3'', 5'' ve 7'' hal noktaları gösterilir.
@@ -55,6 +59,10 @@ Latest version: **[Releases page](https://github.com/sismans/STMT/releases/lates
 | Linux (Pardus, Debian, Ubuntu, …) | `STMT-linux` | In a terminal: `chmod +x STMT-linux`, then `./STMT-linux`. |
 
 Both files are portable: Python, CoolProp and all other libraries are bundled; nothing else needs to be installed.
+
+### Fixes in version 1.2
+- In the cascade cycle, compressor work for the polytropic, Nelson-James, Lee, Elgendy and Şişman models is computed with the same definitions as in the single-stage cycle. In the previous version suction and discharge pressures were swapped in some terms of these models in the cascade calculation; the adiabatic model (constant isentropic efficiency) was not affected.
+- In the cascade cycle, the condensing pressure of zeotropic blends (R404A, R407C, etc.) is taken at the dew point and subcooling is measured from the bubble point, as in the single-stage cycle.
 
 ### What's new in version 1.1
 - Optional internal heat exchanger (IHX) for the high (A) and low (B) stage of the cascade cycle, defined by the liquid-side temperature drop (dT_IHX); 0 means no IHX.
