@@ -86,7 +86,7 @@ class STIMApp:
                 'report_btn': "Rapor Al",
                 'about_title': "STMT Hakkında",
                 'about_text': (
-                    "Sürüm: 1.2\n\n"
+                    "Sürüm: 1.3\n\n"
                     "Bu yazılım soğutma çevrimi analizleri ve diyagramlarının\n"
                     "oluşturulmasını sağlamak amacıyla geliştirilmiştir.\n\n\n"
                     "Bu program Prof. Dr. İsmail Cem Parmaksızoğlu'nun danışmanlığında\n"
@@ -150,7 +150,7 @@ class STIMApp:
                 'report_btn': "Generate Report",
                 'about_title': "About STMT",
                 'about_text': (
-                    "Version: 1.2\n\n"
+                    "Version: 1.3\n\n"
                     "This software was developed for the analysis of refrigeration cycles\n"
                     "and the generation of thermodynamic diagrams.\n\n\n"
                     "This program was developed within the scope of the doctoral thesis written by\n"

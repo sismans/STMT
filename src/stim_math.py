@@ -391,7 +391,7 @@ def run_simulation(inputs):
     
     V_si = mdot / (rho_si * math.pi * (D_dis - D_ic)**2 / 4.0)
     Re_si = V_si * (D_dis - D_ic) * rho_si / mu_si
-    Q_si = mdot * cp_si * (T4 - T5)
+    Q_si = mdot * (H_as - H5) * 1000.0   # enthalpy-based IHX balance
     Q_so = h_l * Q_si
     
     h10 = h_ak
