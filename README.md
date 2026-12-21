@@ -1,5 +1,11 @@
 # STMT — Soğutma Tesisatı Modelleme ve Tasarım / Cooling Installation Modeling and Design
 
+<h2 align="center">⬇ <a href="https://github.com/sismans/STMT/releases/latest/download/STMT-windows.exe">Windows için indir · Download for Windows</a></h2>
+<h2 align="center">⬇ <a href="https://github.com/sismans/STMT/releases/latest/download/STMT-linux">Linux için indir · Download for Linux</a></h2>
+<p align="center"><b>Sürüm / Version 1.3</b> · Tek dosya, kurulum gerektirmez · Single file, no installation</p>
+
+---
+
 [Türkçe](#türkçe) · [English](#english)
 
 ---
@@ -18,6 +24,9 @@ En güncel sürüm: **[Releases sayfası](https://github.com/sismans/STMT/releas
 | Linux (Pardus, Debian, Ubuntu vb.) | `STMT-linux` | Terminalde `chmod +x STMT-linux` yazın, sonra `./STMT-linux`. |
 
 Her iki dosya da taşınabilirdir: Python, CoolProp ve diğer bütün kütüphaneler dosyanın içindedir, ayrıca bir şey yüklemeniz gerekmez.
+
+### Sürüm 1.3'teki düzeltme
+- Tek kademeli çevrimde iç ısı değiştiricinin (IHX) ısı yükü, ortalama özgül ısı yerine doğrudan buhar tarafındaki entalpi farkıyla hesaplanır. Böylece IHX'in sıvı ve buhar tarafındaki ısı akışları tam olarak eşittir. STK çoğu durumda %0,01'den az, büyük IHX sıcaklık farklarında en çok yaklaşık %0,2 değişir.
 
 ### Sürüm 1.2'deki düzeltmeler
 - Kaskad çevrimde kompresör işi, politropik, Nelson-James, Lee, Elgendy ve Şişman modellerinde tek kademeli çevrimle aynı tanımlarla hesaplanır. Önceki sürümde bu modellerin kaskad hesabında emme ve basma basınçları bazı terimlerde yer değiştirmişti; adyabatik model (sabit izentropik verim) etkilenmemişti.
@@ -59,6 +68,9 @@ Latest version: **[Releases page](https://github.com/sismans/STMT/releases/lates
 | Linux (Pardus, Debian, Ubuntu, …) | `STMT-linux` | In a terminal: `chmod +x STMT-linux`, then `./STMT-linux`. |
 
 Both files are portable: Python, CoolProp and all other libraries are bundled; nothing else needs to be installed.
+
+### Fix in version 1.3
+- In the single-stage cycle, the heat duty of the internal heat exchanger (IHX) is computed from the vapour-side enthalpy difference instead of a mean specific heat, so the liquid- and vapour-side heat flows of the IHX are exactly equal. COP changes by less than 0.01 % in most cases and by up to about 0.2 % for large IHX temperature differences.
 
 ### Fixes in version 1.2
 - In the cascade cycle, compressor work for the polytropic, Nelson-James, Lee, Elgendy and Şişman models is computed with the same definitions as in the single-stage cycle. In the previous version suction and discharge pressures were swapped in some terms of these models in the cascade calculation; the adiabatic model (constant isentropic efficiency) was not affected.
