@@ -25,17 +25,6 @@ En güncel sürüm: **[Releases sayfası](https://github.com/sismans/STMT/releas
 
 Her iki dosya da taşınabilirdir: Python, CoolProp ve diğer bütün kütüphaneler dosyanın içindedir, ayrıca bir şey yüklemeniz gerekmez.
 
-### Sürüm 1.3'teki düzeltme
-- Tek kademeli çevrimde iç ısı değiştiricinin (IHX) ısı yükü, ortalama özgül ısı yerine doğrudan buhar tarafındaki entalpi farkıyla hesaplanır. Böylece IHX'in sıvı ve buhar tarafındaki ısı akışları tam olarak eşittir. STK çoğu durumda %0,01'den az, büyük IHX sıcaklık farklarında en çok yaklaşık %0,2 değişir.
-
-### Sürüm 1.2'deki düzeltmeler
-- Kaskad çevrimde kompresör işi, politropik, Nelson-James, Lee, Elgendy ve Şişman modellerinde tek kademeli çevrimle aynı tanımlarla hesaplanır. Önceki sürümde bu modellerin kaskad hesabında emme ve basma basınçları bazı terimlerde yer değiştirmişti; adyabatik model (sabit izentropik verim) etkilenmemişti.
-- Kaskad çevrimde zeotropik karışımlar (R404A, R407C vb.) için yoğuşma basıncı tek kademeli çevrimde olduğu gibi çiğ noktasından alınır, aşırı soğutma kabarcık noktasından ölçülür.
-
-### Sürüm 1.1'deki yenilikler
-- Kaskad çevrimde yüksek (A) ve alçak (B) devre için isteğe bağlı iç ısı değiştirici (IHX). IHX, sıvı tarafındaki sıcaklık düşüşüyle (dT_IHX) tanımlanır; 0 girilirse IHX kullanılmaz.
-- IHX'li kaskad çevrimde P-h ve T-s diyagramlarında 1'', 3'', 5'' ve 7'' hal noktaları gösterilir.
-
 ### Kullanım
 Yazılımı açın, soğutma yükü, buharlaşma ve yoğuşma sıcaklığı, akışkan ve kompresör modelini girin, **Çözümle ve Çiz** düğmesine basın. Ayrıntılar yazılımın içindeki *Yardım* düğmesinde ve e-kitapta anlatılmıştır.
 
@@ -48,6 +37,17 @@ Bu yazılımı bir çalışmanızda kullanırsanız, aşağıdaki yayınlara at�
 4. Şişman, S., İpekoğlu, M., Parmaksızoğlu, İ. C. (2026). Developing ANN-Based Metal Foam Pressure Drop Correlations to Optimize IHX Length in Low-GWP Cooling Systems. *Journal of Thermal Analysis and Calorimetry*. https://doi.org/10.1007/s10973-026-16294-6
 
 GitHub'ın "Cite this repository" düğmesi (`CITATION.cff`) bu bilgiyi hazır verir.
+
+### Sürüm 1.3'teki düzeltme
+- Tek kademeli çevrimde iç ısı değiştiricinin (IHX) ısı yükü, ortalama özgül ısı yerine doğrudan buhar tarafındaki entalpi farkıyla hesaplanır. Böylece IHX'in sıvı ve buhar tarafındaki ısı akışları tam olarak eşittir. STK çoğu durumda %0,01'den az, büyük IHX sıcaklık farklarında en çok yaklaşık %0,2 değişir.
+
+### Sürüm 1.2'deki düzeltmeler
+- Kaskad çevrimde kompresör işi, politropik, Nelson-James, Lee, Elgendy ve Şişman modellerinde tek kademeli çevrimle aynı tanımlarla hesaplanır. Önceki sürümde bu modellerin kaskad hesabında emme ve basma basınçları bazı terimlerde yer değiştirmişti; adyabatik model (sabit izentropik verim) etkilenmemişti.
+- Kaskad çevrimde zeotropik karışımlar (R404A, R407C vb.) için yoğuşma basıncı tek kademeli çevrimde olduğu gibi çiğ noktasından alınır, aşırı soğutma kabarcık noktasından ölçülür.
+
+### Sürüm 1.1'deki yenilikler
+- Kaskad çevrimde yüksek (A) ve alçak (B) devre için isteğe bağlı iç ısı değiştirici (IHX). IHX, sıvı tarafındaki sıcaklık düşüşüyle (dT_IHX) tanımlanır; 0 girilirse IHX kullanılmaz.
+- IHX'li kaskad çevrimde P-h ve T-s diyagramlarında 1'', 3'', 5'' ve 7'' hal noktaları gösterilir.
 
 ### Lisans
 MIT Lisansı: ücretsiz, serbestçe kullanılabilir, değiştirilebilir ve dağıtılabilir. Yazılım "olduğu gibi" sunulur; sonuçların doğruluğundan kullanıcı sorumludur. Ayrıntı: [LICENSE](LICENSE).
@@ -69,6 +69,12 @@ Latest version: **[Releases page](https://github.com/sismans/STMT/releases/lates
 
 Both files are portable: Python, CoolProp and all other libraries are bundled; nothing else needs to be installed.
 
+### Usage
+Start the program, enter cooling load, evaporating and condensing temperatures, refrigerant and compressor model, then press **Çözümle ve Çiz** (Solve and Plot). See the in-app *Help* button and the e-book for details.
+
+### Citation (kindly requested)
+If you use this software in your work, we would appreciate a citation of the publications listed in the Turkish section above. GitHub's "Cite this repository" button (`CITATION.cff`) provides them ready-made.
+
 ### Fix in version 1.3
 - In the single-stage cycle, the heat duty of the internal heat exchanger (IHX) is computed from the vapour-side enthalpy difference instead of a mean specific heat, so the liquid- and vapour-side heat flows of the IHX are exactly equal. COP changes by less than 0.01 % in most cases and by up to about 0.2 % for large IHX temperature differences.
 
@@ -79,12 +85,6 @@ Both files are portable: Python, CoolProp and all other libraries are bundled; n
 ### What's new in version 1.1
 - Optional internal heat exchanger (IHX) for the high (A) and low (B) stage of the cascade cycle, defined by the liquid-side temperature drop (dT_IHX); 0 means no IHX.
 - State points 1'', 3'', 5'' and 7'' are shown on the P-h and T-s diagrams of the cascade cycle with IHX.
-
-### Usage
-Start the program, enter cooling load, evaporating and condensing temperatures, refrigerant and compressor model, then press **Çözümle ve Çiz** (Solve and Plot). See the in-app *Help* button and the e-book for details.
-
-### Citation (kindly requested)
-If you use this software in your work, we would appreciate a citation of the publications listed in the Turkish section above. GitHub's "Cite this repository" button (`CITATION.cff`) provides them ready-made.
 
 ### License
 MIT License: free to use, modify and distribute. The software is provided "as is"; users are responsible for verifying results. See [LICENSE](LICENSE).
